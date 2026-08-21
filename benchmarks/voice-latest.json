@@ -1,0 +1,15 @@
+{
+  "generated_at": null,
+  "status": "not_run",
+  "sample_count": 0,
+  "languages": [],
+  "latency_ms": {
+    "stt_finalize": { "p50": null, "p70": null, "p100": null, "average": null, "min": null, "max": null },
+    "online_rag": { "p50": null, "p70": null, "p100": null, "average": null, "min": null, "max": null },
+    "speech_end_to_answer": { "p50": null, "p70": null, "p100": null, "average": null, "min": null, "max": null },
+    "audio_start_to_answer": { "p50": null, "p70": null, "p100": null, "average": null, "min": null, "max": null }
+  },
+  "quality": { "mean_cer": null, "grounded_rate": null },
+  "target": { "metric": "speech_end_to_answer.p100", "limit_ms": 200 },
+  "target_met": null
+}

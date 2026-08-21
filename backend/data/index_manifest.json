@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-08-17T05:10:54.677822+00:00",
+  "dataset": "ai4bharat/MSMARCO-XI",
+  "split": "validation",
+  "languages": [
+    "hi"
+  ],
+  "examples": 20,
+  "chunks": 5276,
+  "strategies": [
+    "native",
+    "fixed_128",
+    "fixed_256",
+    "fixed_512",
+    "sentence_window",
+    "semantic",
+    "parent_child"
+  ],
+  "english_passages_included": true,
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "embedding_onnx_file": "onnx/model_O4.onnx",
+  "vector_backend": "qdrant_local",
+  "sparse_index": "backend/data/sparse.db",
+  "collections": {
+    "native": "signal-msmarco-xi-native",
+    "fixed_128": "signal-msmarco-xi-fixed_128",
+    "fixed_256": "signal-msmarco-xi-fixed_256",
+    "fixed_512": "signal-msmarco-xi-fixed_512",
+    "sentence_window": "signal-msmarco-xi-sentence_window",
+    "semantic": "signal-msmarco-xi-semantic",
+    "parent_child": "signal-msmarco-xi-parent_child"
+  }
+}

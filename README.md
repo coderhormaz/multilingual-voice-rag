@@ -1,6 +1,8 @@
-# SIGNAL — voice-enabled RAG for HH Goa 2026
+# Multilingual Voice RAG
 
-SIGNAL implements the complete Task 2 pipeline:
+Speak a question in any of 14 languages and get a grounded answer from retrieved evidence - or an honest abstention when the evidence can't support one.
+
+The system is codenamed SIGNAL. It implements the complete pipeline:
 
 ```text
 Microphone → Sarvam streaming STT → dense+sparse Qdrant retrieval
@@ -9,7 +11,7 @@ Microphone → Sarvam streaming STT → dense+sparse Qdrant retrieval
 
 It uses the official [AI4Bharat MSMARCO-XI](https://huggingface.co/datasets/ai4bharat/MSMARCO-XI) dataset, seven chunking strategies, multilingual E5 ONNX embeddings, Qdrant hybrid retrieval, a typed FastAPI harness, and fail-closed guardrails.
 
-## Submission state
+## What is built
 
 | Component | State |
 |---|---|
@@ -34,11 +36,11 @@ Corpus chunking and embedding are offline ingestion work; rebuilding a multiling
 - `online_rag`: finalized transcript → grounded answer;
 - `speech_end_to_answer`: last voiced audio frame sent → final grounded answer, including Sarvam finalization, API transport, retrieval, generation, and grounding.
 
-The submission gate is `speech_end_to_answer.p100 < 200 ms` across 100 measured voice queries, after 20 warmups. The benchmark reports P50, P70, P100, average, minimum, and maximum. It never turns an unmeasured target into a claimed result.
+The latency target is `speech_end_to_answer.p100 < 200 ms` across 100 measured voice queries, after 20 warmups. The benchmark reports P50, P70, P100, average, minimum, and maximum. It never turns an unmeasured target into a claimed result.
 
 ## Corpus design
 
-The final index is a balanced, bounded representative corpus rather than the entire 55.6 GB dataset. The task asks to build on MSMARCO-XI; it does not require training a model or indexing every row.
+The final index is a balanced, bounded representative corpus rather than the entire 55.6 GB dataset. The corpus is built on MSMARCO-XI; it does not require training a model or indexing every row.
 
 Default selection:
 
@@ -89,7 +91,7 @@ The browser records 16 kHz mono PCM with an `AudioWorklet`. High-frequency audio
 4. automatically submits the transcript to RAG;
 5. attaches last-voiced-frame → transcript timing to the RAG trace.
 
-A manual stop remains available as a recovery control. There is no spoken talkback in the answer path because the task requires a returned answer, not text-to-speech output. Sarvam TTS is used only to create reproducible voice benchmark fixtures for its ten supported Indic languages.
+A manual stop remains available as a recovery control. There is no spoken talkback in the answer path because the point is a returned answer, not text-to-speech output. Sarvam TTS is used only to create reproducible voice benchmark fixtures for its ten supported Indic languages.
 
 ## Harness and guardrails
 
@@ -184,7 +186,7 @@ npm --prefix frontend run build
 
 Backend tests include real local-Qdrant schema-v1 and schema-v2 paths, dense+sparse RRF retrieval, the Cat-in-the-Hat regression, chunk-strategy deduplication, guardrails, Sarvam event normalization, and voice latency accounting.
 
-## Important submission claims
+## What is and isn't claimed
 
 - The old 20-example index is a working fallback, not the final evaluation corpus.
 - No final Cloud corpus count is claimed until preflight/build completes with credentials.
@@ -192,4 +194,4 @@ Backend tests include real local-Qdrant schema-v1 and schema-v2 paths, dense+spa
 - Offline indexing time is reported separately from online query latency.
 - Talkback is intentionally out of scope; voice input and automatic answer return are fully implemented.
 
-**SIGNAL — LESS NOISE. MORE SIGNAL.** `#RAGInGoa`
+**Less noise. More signal.**
